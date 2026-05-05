@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>doro的书店</title>
+    <link rel="stylesheet" href="./css/lab4-2501-019-index.css">
+</head>
+<body>
+    <!-- 登录弹窗 -->
+    <div class="modal-overlay" id="loginModal" style="display: none;">
+        <div class="modal-box">
+            <div id="loginForm">
+                <h2>用户登录</h2>
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>用户名：</label>
+                        <input type="text" id="loginUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label>密码：</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <div class="form-btn-group">
+                        <button type="submit" class="btn-login">登录</button>
+                        <button type="button" class="btn-switch" onclick="showRegister()">没有账号？去注册</button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="registerForm" style="display: none;">
+                <h2>用户注册</h2>
+                <form onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label>用户名：</label>
+                        <input type="text" id="regUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label>密码：</label>
+                        <input type="password" id="regPassword" required>
+                    </div>
+                    <div class="form-btn-group">
+                        <button type="submit" class="btn-register">注册</button>
+                        <button type="button" class="btn-switch" onclick="showLogin()">已有账号？去登录</button>
+                    </div>
+                </form>
+            </div>
+            <button class="close-modal" onclick="closeModal()">×</button>
+        </div>
+    </div>
+
+    <!-- 头部 -->
+    <header>
+        <div class="logo">
+            <img src="./img/logo.jpg" alt="logo">
+            <span>whc的书店</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="javascript:void(0);" onclick="openModal()">登录</a></li>
+                <li><a href="#">首页</a></li>
+                <li><a href="#">图书分类</a></li>
+                <li><a href="#">热销推荐</a></li>
+                <li><a href="#">新书上市</a></li>
+                <li><a href="#">联系我们</a></li>
+                <li class="icon-item">🔍</li>
+                <li class="icon-item">🛒</li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 主体 -->
+    <div class="container">
+        <aside class="category-nav">
+            <h3>图书分类导航</h3>
+            <ul>
+                <li>文学小说</li>
+                <li>科技计算机</li>
+                <li>经济管理</li>
+                <li>历史人文</li>
+                <li>少儿读物</li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <!-- 热门推荐 -->
+            <section class="hot-books">
+                <h3>热门推荐</h3>
+                <div class="book-card">
+                    <img src="./img/1.jpg" alt="图书">
+                    <div class="book-price">76.5 ￥</div>
+                    <span class="book-tag">热销</span>
+                    <p>《css权威指南》</p>
+                </div>
+                <div class="book-card">
+                    <img src="./img/2.jpg" alt="图书">
+                    <div class="book-price">64.2 ￥</div>
+                    <span class="book-tag">热卖</span>
+                    <p>《c++算法导论》</p>
+                </div>
+                <div class="book-card">
+                    <img src="./img/3.jpg" alt="图书">
+                    <div class="book-price">65.3 ￥</div>
+                    <span class="book-tag">上新</span>
+                    <p>《web开发指南》</p>
+                </div>
+                <div class="book-card">
+                    <img src="./img/4.jpg" alt="图书">
+                    <div class="book-price">65.3 ￥</div>
+                    <span class="book-tag">上新</span>
+                    <p>《大学物理》</p>
+                </div>
+                <div class="book-card">
+                    <img src="./img/5.jpg" alt="图书">
+                    <div class="book-price">65.3 ￥</div>
+                    <span class="book-tag">上新</span>
+                    <p>《高等数学》</p>
+                </div>
+                <div class="book-card">
+                    <img src="./img/6.jpg" alt="图书">
+                    <div class="book-price">65.3 ￥</div>
+                    <span class="book-tag">上新</span>
+                    <p>《大学英语》</p>
+                </div>
+            </section>
+
+            <!-- 新书上市 -->
+            <section class="new-books">
+                <h3>新书上市</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>书名</th>
+                            <th>作者</th>
+                            <th>价格</th>
+                            <th>上架时间</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>《网页设计基础与实战》</td>
+                            <td>何勇 王瑶</td>
+                            <td>￥49.00</td>
+                            <td>2026-04-01</td>
+                        </tr>
+                        <tr>
+                            <td>《计算机组成原理》</td>
+                            <td>唐朔飞</td>
+                            <td>￥59.00</td>
+                            <td>2026-04-20</td>
+                        </tr>
+                        <tr>
+                            <td>《python教程》</td>
+                            <td>三剑客</td>
+                            <td>￥49.00</td>
+                            <td>2026-04-25</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- 轮播图 -->
+            <section class="carousel-section">
+                <h3>图书轮播</h3>
+                <div class="carousel">
+                    <img src="./img/1.jpg" alt="轮播1">
+                    <img src="./img/2.jpg" alt="轮播2">
+                    <img src="./img/3.jpg" alt="轮播3">
+                    <img src="./img/4.jpg" alt="轮播4">
+                    <img src="./img/5.jpg" alt="轮播5">
+                    <img src="./img/6.jpg" alt="轮播6">
+                </div>
+            </section>
+        </main>
+
+        <!-- 右侧促销 -->
+        <aside class="sidebar">
+            <h3>促销信息</h3>
+            <img class="promo-banner" src="./img/ad.jpg" alt="满199减50">
+            <p class="promo-text">全场满199减50!</p>
+        </aside>
+    </div>
+
+    <!-- 客服 -->
+    <div class="customer-service"></div>
+
+    <script>
+        function openModal() {
+            document.getElementById("loginModal").style.display = "flex";
+        }
+        function closeModal() {
+            document.getElementById("loginModal").style.display = "none";
+        }
+        function showRegister() {
+            document.getElementById("loginForm").style.display = "none";
+            document.getElementById("registerForm").style.display = "block";
+        }
+        function showLogin() {
+            document.getElementById("registerForm").style.display = "none";
+            document.getElementById("loginForm").style.display = "block";
+        }
+
+        function handleRegister(event) {
+            event.preventDefault();
+            let username = document.getElementById("regUsername").value.trim();
+            let password = document.getElementById("regPassword").value.trim();
+            let users = JSON.parse(localStorage.getItem("users") || "[]");
+            let exists = users.some(u => u.username === username);
+            if (exists) {
+                alert("用户名已存在！");
+                return;
+            }
+            users.push({ username, password });
+            localStorage.setItem("users", JSON.stringify(users));
+            alert("注册成功！");
+            showLogin();
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            let username = document.getElementById("loginUsername").value.trim();
+            let password = document.getElementById("loginPassword").value.trim();
+            let users = JSON.parse(localStorage.getItem("users") || "[]");
+            let user = users.find(u => u.username === username && u.password === password);
+            if (user) {
+                alert("登录成功！");
+                closeModal();
+            } else {
+                alert("用户名或密码错误！");
+            }
+        }
+    </script>
+</body>
+</html>
